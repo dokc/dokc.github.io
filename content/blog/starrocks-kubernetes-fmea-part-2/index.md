@@ -133,7 +133,7 @@ Run the test from the repository directory.
 python3 scripts/run-member-test.py FE-1
 ```
 
-Runner summary from the 25 November rerun (`20261125T165622Z-fa04ca`). The baseline and recovery lines summarize the runner's smoke checks.
+Runner summary from the 25 November rerun (`20261125T165622Z-fa04ca`). The baseline and recovery lines summarize the runner's smoke checks. [FE-1 run record](https://github.com/harsh098/starrocks-gke-fmea/blob/8d3a81a4b9a1487de01a9abc00a2b75e08e4b4e2/docs/part-2-results.md#fe-1).
 
 ```text
 Baseline: 3 alive FEs, 3 alive BEs, 12 healthy tablet replicas.
@@ -154,7 +154,7 @@ In the outage snapshot from `SHOW FRONTENDS`, the relevant fields were:
 | `fe-1` | FOLLOWER | true |
 | `fe-2` | FOLLOWER | false |
 
-The earlier run selected `fe-1` as the target. In both runs, `fe-0` remained leader. [Earlier FE-1 run](https://github.com/harsh098/starrocks-gke-fmea/blob/main/docs/part-2-results.md#fe-1).
+The earlier run selected `fe-1` as the target. In both runs, `fe-0` remained leader. [Earlier FE-1 run](https://github.com/harsh098/starrocks-gke-fmea/blob/8d3a81a4b9a1487de01a9abc00a2b75e08e4b4e2/docs/part-2-earlier-results.md#fe-1).
 
 ### Status
 
@@ -185,7 +185,7 @@ Run the test from the repository directory.
 python3 scripts/run-member-test.py FE-2
 ```
 
-Runner summary from the 25 November rerun (`20261125T165854Z-d79b11`).
+Runner summary from the successful 25 November retry (`20261125T165854Z-d79b11`). The first attempt stopped after a membership query hit a DNS resolution error. [FE-2 run record](https://github.com/harsh098/starrocks-gke-fmea/blob/8d3a81a4b9a1487de01a9abc00a2b75e08e4b4e2/docs/part-2-results.md#fe-2).
 
 ```text
 Baseline: 3 alive FEs, 3 alive BEs, 12 healthy tablet replicas.
@@ -206,7 +206,7 @@ When `SHOW FRONTENDS` confirmed the former leader was down, it reported these va
 | `fe-1` | LEADER | true |
 | `fe-2` | FOLLOWER | false |
 
-We first saw the new leader 9 seconds after requesting the pod deletion. We verified full recovery at 66 seconds. In the earlier run, we observed `fe-2` leading and `fe-0` down at 21 seconds. We verified full recovery at 58 seconds. These times mark when the checks observed each state. [Earlier FE-2 run](https://github.com/harsh098/starrocks-gke-fmea/blob/main/docs/part-2-results.md#fe-2).
+We first saw the new leader 9 seconds after requesting the pod deletion. We verified full recovery at 66 seconds. In the earlier run, we observed `fe-2` leading and `fe-0` down at 21 seconds. We verified full recovery at 58 seconds. These times mark when the checks observed each state. [Earlier FE-2 run](https://github.com/harsh098/starrocks-gke-fmea/blob/8d3a81a4b9a1487de01a9abc00a2b75e08e4b4e2/docs/part-2-earlier-results.md#fe-2).
 
 ### Tip
 
@@ -214,7 +214,7 @@ BDB JE stores replication state in the FE metadata directory, configured through
 
 For planned GKE maintenance, we prefer blue-green upgrades over the default surge strategy. Blue-green creates replacement capacity before draining the old pool and provides batch and pool soak periods. Use that time to check FE membership, metadata writes, and tablet recovery before continuing. [GKE upgrade strategies](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/node-pool-upgrade-strategies).
 
-In a separate GKE surge upgrade on 21 November, all 279 acknowledged inserts were present after recovery. Two direct SQL requests failed during the leader handoff. That run measured surge behavior in this setup. Blue-green upgrade behavior and metadata corruption remain untested in this lab. [Recorded surge run](https://github.com/harsh098/starrocks-gke-fmea/blob/main/docs/part-2-results.md#surge-1).
+In a separate GKE surge upgrade on 21 November, all 279 acknowledged inserts were present after recovery. Two direct SQL requests failed during the leader handoff. That run measured surge behavior in this setup. Blue-green upgrade behavior and metadata corruption remain untested in this lab. [Recorded surge run](https://github.com/harsh098/starrocks-gke-fmea/blob/8d3a81a4b9a1487de01a9abc00a2b75e08e4b4e2/docs/part-2-earlier-results.md#surge-1).
 
 ### Status
 
@@ -248,7 +248,7 @@ Run the test from the repository directory.
 bash scripts/run-partition-test.sh
 ```
 
-Runner summary from the 25 November rerun (`FE-3-20261125T170028Z`). The runner isolated `fe-1`.
+Runner summary from the 25 November rerun (`FE-3-20261125T170028Z`). The runner isolated `fe-1`. [FE-3 run record](https://github.com/harsh098/starrocks-gke-fmea/blob/8d3a81a4b9a1487de01a9abc00a2b75e08e4b4e2/docs/part-2-results.md#fe-3).
 
 ```text
 FE-3: starting baseline and connectivity checks.
@@ -301,7 +301,7 @@ Run the test from the repository directory.
 python3 scripts/run-member-test.py BE-1
 ```
 
-Runner summary from the 25 November rerun (`20261125T170449Z-71b220`).
+Runner summary from the 25 November rerun (`20261125T170449Z-71b220`). [BE-1 run record](https://github.com/harsh098/starrocks-gke-fmea/blob/8d3a81a4b9a1487de01a9abc00a2b75e08e4b4e2/docs/part-2-results.md#be-1).
 
 ```text
 Baseline: 3 alive FEs, 3 alive BEs, 12 healthy tablet replicas.
@@ -355,7 +355,7 @@ Run the test from the repository directory.
 bash scripts/run-credential-test.sh
 ```
 
-The replacement BE read the stale password and failed to authenticate.
+In the 25 November run (`CRED-1-20261125T170625Z`), the replacement BE read the stale password and failed to authenticate. [CRED-1 run record](https://github.com/harsh098/starrocks-gke-fmea/blob/8d3a81a4b9a1487de01a9abc00a2b75e08e4b4e2/docs/part-2-results.md#cred-1).
 
 ```text
 ERROR 1045 (28000): Access denied for user 'root' (using password: YES)
